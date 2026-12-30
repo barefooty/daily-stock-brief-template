@@ -1,0 +1,51 @@
+name: 每日股票晨報
+
+on:
+  schedule:
+    # UTC 00:30 = 台灣時間週一至週五 08:30（免費雲端可能晚 5～20 分鐘觸發，屬正常現象）
+    - cron: '30 0 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只產出報表不寄信（除錯用；一般測試請保持關閉）'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  send-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下載倉庫檔案
+        uses: actions/checkout@v4
+
+      - name: 安裝 Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 安裝所需套件
+        run: pip install -r requirements.txt
+
+      - name: 抓取行情並寄出晨報
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python -X utf8 main.py --dry-run --fresh
+          else
+            python -X utf8 main.py --fresh
+          fi
+
+      - name: 上傳試跑報表（僅 dry_run 時執行）
+        if: github.event.inputs.dry_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-brief-preview
+          path: out/brief_*.html
+          retention-days: 3
