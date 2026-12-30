@@ -1,0 +1,67 @@
+{
+  "recipient": "",
+  "cc": [],
+  "sender_name": "每日股票晨報",
+  "timezone": "Asia/Taipei",
+
+  "market_indices": [
+    {"code": "^TWII", "name": "台灣加權指數", "market": "TW"},
+    {"code": "^GSPC", "name": "S&P 500", "market": "US"},
+    {"code": "^IXIC", "name": "NASDAQ", "market": "US"},
+    {"code": "^SOX", "name": "費半", "market": "US"}
+  ],
+
+  "us_ai_stocks": [
+    {"code": "TSM", "name": "台積電ADR"},
+    {"code": "NVDA", "name": "NVIDIA"},
+    {"code": "MSFT", "name": "Microsoft"},
+    {"code": "GOOG", "name": "Alphabet"},
+    {"code": "META", "name": "Meta"},
+    {"code": "AMZN", "name": "Amazon"}
+  ],
+
+  "_holdings_note": "範例持股：請改成你自己的股票。上市加 .TW、上櫃加 .TWO；stop_loss 與 buy_reason 可留空或省略；目前沒持股可改成 []",
+  "holdings": [
+    {"code": "0050.TW", "name": "元大台灣50", "category": "ETF", "shares": 100, "avg_cost": 180.0, "buy_reason": "長期定期定額核心"},
+    {"code": "2330.TW", "name": "台積電", "category": "晶圓代工", "shares": 50, "avg_cost": 1000.0, "stop_loss": null, "buy_reason": ""}
+  ],
+
+  "sold_but_watching": [],
+
+  "_watching_note": "關注但還沒買的股票，晨報會幫你掃描動能與止跌訊號",
+  "watching_not_owned": [
+    {"code": "2317.TW", "name": "鴻海", "category": "AI伺服器"},
+    {"code": "2454.TW", "name": "聯發科", "category": "IC設計"},
+    {"code": "2382.TW", "name": "廣達", "category": "AI伺服器"},
+    {"code": "2308.TW", "name": "台達電", "category": "電源"},
+    {"code": "3711.TW", "name": "日月光投控", "category": "封測"}
+  ],
+
+  "peer_reference": [
+    {"code": "3231.TW", "name": "緯創", "category": "AI伺服器", "peer_of": "鴻海/廣達"},
+    {"code": "2379.TW", "name": "瑞昱", "category": "IC設計", "peer_of": "聯發科"},
+    {"code": "2449.TW", "name": "京元電", "category": "封測", "peer_of": "日月光投控"}
+  ],
+
+  "_chain_map_note": "產業輪動地圖：會自動把上方清單的股票分組對照；想關掉可改成 []",
+  "chain_map": [
+    {"segment": "晶圓代工", "codes": ["2330"], "leaders": ["2330"]},
+    {"segment": "IC設計", "codes": ["2454", "2379"], "leaders": ["2454"]},
+    {"segment": "AI伺服器組裝", "codes": ["2317", "2382", "3231"], "leaders": ["2317", "2382"]},
+    {"segment": "電源", "codes": ["2308"], "leaders": ["2308"]},
+    {"segment": "封測", "codes": ["3711", "2449"], "leaders": ["3711"]}
+  ],
+
+  "news_rss_feeds": [
+    {"name": "鉅亨網-台股頭條", "url": "https://api.cnyes.com/media/api/v1/newslist/category/tw_stock_news?limit=40"},
+    {"name": "Yahoo財經-台股", "url": "https://tw.stock.yahoo.com/rss?category=tw-market"}
+  ],
+
+  "significant_change_pct": 3.0,
+
+  "hot_stock_radar": {
+    "enabled": true,
+    "min_reports": 2,
+    "min_change_pct": 5.0
+  }
+}

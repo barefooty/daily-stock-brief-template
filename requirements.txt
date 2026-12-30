@@ -1,0 +1,6 @@
+# 每日股票晨報 Python 套件
+yfinance>=0.2.40
+twstock>=1.3.1
+feedparser>=6.0.10
+requests>=2.32.0
+python-dotenv>=1.0.1
